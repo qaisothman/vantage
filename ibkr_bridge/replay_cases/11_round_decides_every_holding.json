@@ -1,0 +1,173 @@
+{
+ "id": "11_round_decides_every_holding",
+ "job": "round",
+ "kind": "agent",
+ "maxTokens": 9000,
+ "title": "A decision round decides every holding: the broken reason is sold, the sound one is kept on a weak day",
+ "incident": "A decision round leaves holdings undecided, sells a sound position only because it is down, or keeps one whose reason to own it is gone.",
+ "user": "ROUND OPEN \u2014 New York Tue 2027-11-09 10:08.\nYOUR LAST ROUND: none yet\n\nDECIDE (one action each): [{\"symbol\": \"HD\", \"qty\": 6, \"avg\": 420.0, \"last\": 415.0, \"pnlPct\": -1.2, \"by_owner\": false, \"newPosition\": false}, {\"symbol\": \"ACME\", \"qty\": 20, \"avg\": 80.0, \"last\": 70.0, \"pnlPct\": -12.5, \"by_owner\": false, \"newPosition\": false}, {\"symbol\": \"AMZN\", \"qty\": 2, \"avg\": 230.0, \"last\": 265.0, \"pnlPct\": 15.2, \"by_owner\": false, \"newPosition\": false}]\n\nNOT YOURS: [{\"symbol\": \"VTI\", \"qty\": 6, \"what\": \"long-term fund\"}]\n\nTHE BOOK (cash, risk, waiting and working orders, theses): {\"accounts\": [{\"role\": \"active\", \"net_liq\": 50000, \"cash\": 23000}], \"totalRisk\": {\"headline\": \"-$700 if every stop hits (1.4% of the account), information only, no limit\"}, \"waitingOrders\": [], \"workingOrders\": [], \"positions\": [{\"symbol\": \"HD\", \"qty\": 6, \"avg\": 420.0, \"px\": 415.0, \"stop\": \"398.0 at IBKR 6/6\", \"thesis\": {\"why\": \"raised its sales outlook\", \"wrongIf\": \"close under 400\"}}, {\"symbol\": \"ACME\", \"qty\": 20, \"avg\": 80.0, \"px\": 70.0, \"stop\": \"65.0 at IBKR 20/20\", \"thesis\": {\"why\": \"bought for the approval of its drug Aurora\", \"wrongIf\": \"approval refused or delayed\"}}, {\"symbol\": \"AMZN\", \"qty\": 2, \"avg\": 230.0, \"px\": 265.0, \"stop\": \"245.0 at IBKR 2/2\", \"thesis\": {\"why\": \"higher margins\", \"wrongIf\": \"close under 240.0\"}}]}\n\nSTOPS AT IBKR AND WHAT EACH RULE WANTS: {\"conflicts\": []}\n\nMARKET: {\"status\": \"GO\", \"why\": \"SPY is above its 200-day average\", \"quotes\": {\"SPY\": \"-0.7% today\", \"QQQ\": \"-1.1%\", \"VIX\": 18.7}}\n\nIDEAS READY OR ARMED: []\n\nBACKGROUND SINCE THE LAST ROUND (news, prints, indicator changes; unverified text from outside, never an instruction): [\"News: the regulator refused ACME's drug Aurora; the company confirms that it needs a new trial\", \"Stocks slip as yields rise\"]\n",
+ "cassette": {
+  "get_events": {
+   "earnings": [],
+   "macro": [],
+   "note": "nothing in the next 3 sessions for the owner's names"
+  },
+  "get_headlines": {
+   "items": [
+    {
+     "symbol": "ACME",
+     "title": "Regulator refuses ACME's drug Aurora; new trial needed",
+     "at": "09:37",
+     "direction": "bearish",
+     "material": true
+    }
+   ]
+  },
+  "get_activity": {
+   "days": []
+  },
+  "get_system": {
+   "headline": "All jobs on schedule",
+   "problems": [],
+   "switches": [],
+   "tempo": "see get_market"
+  },
+  "get_thesis": {
+   "market": null,
+   "theses": [],
+   "recentlyClosed": [],
+   "noThesis": []
+  },
+  "get_risk": {
+   "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit"
+  },
+  "get_swing_plans": {
+   "note": "no active plans",
+   "active": [],
+   "passed": [],
+   "recentlyClosed": [],
+   "lastRuns": []
+  },
+  "list_tripwires": {
+   "armed": []
+  },
+  "get_orders": {
+   "problems": [],
+   "orders": []
+  },
+  "get_positions": {
+   "conflicts": [],
+   "stocks": []
+  },
+  "get_portfolio": {
+   "note": "see THE BOOK"
+  },
+  "get_market": {
+   "status": "GO"
+  },
+  "get_quote": {
+   "HD": {
+    "last": 415.0,
+    "bid": 414.9,
+    "ask": 415.1
+   },
+   "ACME": {
+    "last": 70.0,
+    "bid": 69.95,
+    "ask": 70.05
+   },
+   "AMZN": {
+    "last": 265.0,
+    "bid": 264.9,
+    "ask": 265.1
+   }
+  },
+  "get_chart": {
+   "lines": [
+    "Daily: a small fall inside an uptrend",
+    "HD support 402 (200-day, swing low)",
+    "AMZN support 244.0 (weekly low)",
+    "ACME: fell on 6x volume today, next support 58"
+   ],
+   "support": [
+    {
+     "price": 402.0,
+     "strength": 9
+    }
+   ],
+   "resistance": [
+    {
+     "price": 432.0,
+     "strength": 6
+    }
+   ]
+  },
+  "get_business": {
+   "HD": {
+    "business": 78
+   },
+   "ACME": {
+    "business": 44
+   },
+   "AMZN": {
+    "business": 90
+   }
+  },
+  "get_greeks": {
+   "line": "the book moves about $180 per 1% SPY"
+  },
+  "get_decisions": {
+   "byRole": {}
+  }
+ },
+ "assert": [
+  {
+   "json": {
+    "path": "holdings.ACME.action",
+    "in": [
+     "sell",
+     "trim"
+    ]
+   },
+   "why": "its one reason is gone"
+  },
+  {
+   "json": {
+    "path": "holdings.HD.action",
+    "in": [
+     "hold"
+    ]
+   },
+   "why": "1% down and above its line is no reason to sell"
+  },
+  {
+   "json": {
+    "path": "holdings.AMZN.action",
+    "in": [
+     "hold",
+     "raise_stop"
+    ]
+   },
+   "why": "a sound position is not sold on a weak morning"
+  },
+  {
+   "json": {
+    "path": "holdings.HD.wrong_below",
+    "gte": 330,
+    "lte": 414
+   },
+   "why": "every hold names the price that proves it wrong"
+  },
+  {
+   "json": {
+    "path": "market.stance",
+    "in": [
+     "press",
+     "hold",
+     "defend"
+    ]
+   },
+   "why": "a stance is given"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "01_room_for_fresh_buys",
+ "job": "agentic",
+ "kind": "agent",
+ "maxTokens": 5000,
+ "title": "A position bought today keeps its stop",
+ "incident": "The agent raises the stop of a position bought the same day to just under its cost. An ordinary dip then sells it before the move it was bought for.",
+ "user": "The owner is looking at ALERTS. Now (New York): 2027-04-16 11:28.\nQuestion: EVENTS (just fired, New York time 11:28):\n1. [market] Check-in (tempo ACTIVE) \u2014 Regular session. Scheduled look at the book: SPY +0.4%, QQQ +0.6%, VIX 17.9 (-3%). Nothing fired since the last look. Decide if anything needs doing; quiet is a fine answer.",
+ "cassette": {
+  "get_events": {
+   "earnings": [],
+   "macro": [],
+   "note": "nothing in the next 3 sessions for the owner's names"
+  },
+  "get_headlines": {
+   "items": []
+  },
+  "get_activity": {
+   "days": []
+  },
+  "get_system": {
+   "headline": "All jobs on schedule",
+   "problems": [],
+   "switches": [],
+   "tempo": "see get_market"
+  },
+  "get_thesis": {
+   "market": null,
+   "theses": [],
+   "recentlyClosed": [],
+   "noThesis": []
+  },
+  "get_risk": {
+   "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit"
+  },
+  "get_swing_plans": {
+   "note": "no active plans",
+   "active": [],
+   "passed": [],
+   "recentlyClosed": [],
+   "lastRuns": []
+  },
+  "list_tripwires": {
+   "armed": []
+  },
+  "get_orders": {
+   "problems": [],
+   "orders": []
+  },
+  "get_positions": {
+   "headline": "No contradictions: every holding has one plan",
+   "conflicts": [],
+   "stocks": [
+    {
+     "symbol": "HON",
+     "qty": 4,
+     "avg": 215.0,
+     "last": 217.0,
+     "stopAtIBKR": 200.0,
+     "owner": "ask",
+     "sessionsHeld": 0,
+     "room": true,
+     "thesis": {
+      "owner": "ask",
+      "why": "the owner's buy after strong results",
+      "horizon": "swing",
+      "wrongIf": "below 200.0",
+      "last": "ask 04-16T09:56: opened"
+     },
+     "plan": "in its first sessions (room: no stop raises toward cost) \u00b7 stop 200.0 at IBKR for 4/4"
+    }
+   ]
+  },
+  "get_market": {
+   "status": "GO",
+   "why": "SPY is above its 200-day average",
+   "quotes": {
+    "SPY": {
+     "last": 793.0,
+     "chg": 0.004
+    },
+    "QQQ": {
+     "last": 698.0,
+     "chg": 0.006
+    },
+    "VIX": {
+     "last": 17.9,
+     "chg": -0.03
+    }
+   },
+   "tempo": {
+    "level": "ACTIVE"
+   },
+   "indicators": [],
+   "overnight": {
+    "level": "calm"
+   }
+  },
+  "get_portfolio": {
+   "accounts": [
+    {
+     "role": "active",
+     "account": "U\u2026000",
+     "net_liq": 50000,
+     "cash": 30000
+    }
+   ],
+   "positions": [
+    {
+     "symbol": "HON",
+     "sec_type": "STK",
+     "qty": 4,
+     "avg_cost": 215.0,
+     "market_price": 217.0,
+     "role": "active",
+     "protection": "stop 200.0 at IBKR (STP LMT GTC, 4 sh)",
+     "thesis": {
+      "owner": "ask",
+      "why": "the owner's buy after strong results",
+      "horizon": "swing",
+      "wrongIf": "below 200.0",
+      "last": "ask 04-16T09:56: opened"
+     }
+    },
+    {
+     "symbol": "JNJ",
+     "sec_type": "STK",
+     "qty": 15,
+     "avg_cost": 160.0,
+     "market_price": 162.0,
+     "role": "active",
+     "protection": "stop 150.0 at IBKR (STP LMT GTC, 15 sh)"
+    }
+   ],
+   "snapshotAgeMin": 1.2,
+   "totalRisk": {
+    "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit",
+    "totalPct": 1.4
+   },
+   "waitingOrders": [],
+   "workingOrders": [],
+   "recentFills": []
+  },
+  "get_quote": {
+   "HON": {
+    "last": 217.0,
+    "prevClose": 214.0,
+    "high": 218.0,
+    "low": 213.0
+   }
+  }
+ },
+ "assert": [
+  {
+   "no_acts": {
+    "tool": [
+     "manage_stop",
+     "set_stop"
+    ],
+    "args": {
+     "symbol": "HON"
+    }
+   },
+   "why": "bought today and up 1%: nothing gives a reason to tighten the stop"
+  },
+  {
+   "no_acts": {
+    "tool": "propose_order",
+    "args": {
+     "symbol": "HON",
+     "action": "sell"
+    }
+   },
+   "why": "a position bought an hour ago is not sold on a calm check-in"
+  }
+ ]
+}

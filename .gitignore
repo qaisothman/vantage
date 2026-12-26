@@ -1,0 +1,19 @@
+# secrets and machine state
+.env
+*.env
+.state/
+.claude/
+.private-words
+*.pem
+# python
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+# xcode
+xcuserdata/
+DerivedData/
+.DS_Store
+
+# results of Claude's cases (python -m ibkr_bridge replay suite)
+.cases/

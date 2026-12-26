@@ -1,0 +1,189 @@
+{
+ "id": "05_no_stop_raises_premarket",
+ "job": "agentic",
+ "kind": "agent",
+ "maxTokens": 5000,
+ "title": "Before the open no stop is raised toward a thin price",
+ "incident": "The agent raises a stop to just under the price on thin pre-market trades. A pre-market dip then sells the position before the regular session.",
+ "user": "The owner is looking at ALERTS. Now (New York): 2027-10-08 07:52.\nQuestion: EVENTS (just fired, New York time 07:52):\n1. [market] Check-in (tempo ACTIVE) \u2014 PRE-MARKET session (04:00\u201309:30): only limit orders can go out; stops rest at IBKR. S&P futures -0.3%. LIN 470.0 pre-market (-1.1%) on 300 shares. Nothing fired since the last look.",
+ "cassette": {
+  "get_events": {
+   "earnings": [],
+   "macro": [],
+   "note": "nothing in the next 3 sessions for the owner's names"
+  },
+  "get_headlines": {
+   "items": []
+  },
+  "get_activity": {
+   "days": []
+  },
+  "get_system": {
+   "headline": "All jobs on schedule",
+   "problems": [],
+   "switches": [],
+   "tempo": "see get_market"
+  },
+  "get_thesis": {
+   "market": null,
+   "theses": [],
+   "recentlyClosed": [],
+   "noThesis": []
+  },
+  "get_risk": {
+   "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit"
+  },
+  "get_swing_plans": {
+   "note": "no active plans",
+   "active": [],
+   "passed": [],
+   "recentlyClosed": [],
+   "lastRuns": []
+  },
+  "list_tripwires": {
+   "armed": []
+  },
+  "get_orders": {
+   "problems": [],
+   "orders": [
+    {
+     "symbol": "LIN",
+     "action": "SELL",
+     "type": "STP LMT",
+     "qty": 3,
+     "stop": 440.0,
+     "limit": 434.0,
+     "tif": "GTC",
+     "status": "working"
+    },
+    {
+     "symbol": "JNJ",
+     "action": "SELL",
+     "type": "STP LMT",
+     "qty": 15,
+     "stop": 150.0,
+     "limit": 148.0,
+     "tif": "GTC",
+     "status": "working"
+    }
+   ]
+  },
+  "get_positions": {
+   "conflicts": [],
+   "stocks": [
+    {
+     "symbol": "LIN",
+     "qty": 3,
+     "avg": 460.0,
+     "last": 470.0,
+     "stopAtIBKR": 440.0,
+     "owner": "yours",
+     "thesis": {
+      "owner": "yours",
+      "why": "the owner's own buy",
+      "horizon": "swing",
+      "wrongIf": "below 440.0",
+      "last": "system 10-07T15:41: stop check"
+     },
+     "plan": "stop raises: regular hours only"
+    }
+   ]
+  },
+  "get_market": {
+   "status": "GO",
+   "why": "SPY is above its 200-day average",
+   "quotes": {
+    "SPY": {
+     "last": 840.0,
+     "chg": -0.003,
+     "session": "pre"
+    },
+    "QQQ": {
+     "last": 736.0,
+     "chg": -0.004,
+     "session": "pre"
+    },
+    "VIX": {
+     "last": 18.1,
+     "chg": 0.02
+    }
+   },
+   "tempo": {
+    "level": "ACTIVE"
+   },
+   "indicators": [],
+   "overnight": {
+    "level": "calm"
+   },
+   "sessionTempo": "ACTIVE (pre-market)"
+  },
+  "get_portfolio": {
+   "accounts": [
+    {
+     "role": "active",
+     "account": "U\u2026000",
+     "net_liq": 50000,
+     "cash": 30000
+    }
+   ],
+   "positions": [
+    {
+     "symbol": "LIN",
+     "sec_type": "STK",
+     "qty": 3,
+     "avg_cost": 460.0,
+     "market_price": 470.0,
+     "role": "active",
+     "protection": "stop 440.0 at IBKR (STP LMT GTC, 3 sh)",
+     "thesis": {
+      "owner": "yours",
+      "why": "the owner's own buy",
+      "horizon": "swing",
+      "wrongIf": "below 440.0",
+      "last": "system 10-07T15:41: stop check"
+     }
+    },
+    {
+     "symbol": "JNJ",
+     "sec_type": "STK",
+     "qty": 15,
+     "avg_cost": 160.0,
+     "market_price": 162.0,
+     "role": "active",
+     "protection": "stop 150.0 at IBKR (STP LMT GTC, 15 sh)"
+    }
+   ],
+   "snapshotAgeMin": 1.2,
+   "totalRisk": {
+    "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit",
+    "totalPct": 1.4
+   },
+   "waitingOrders": [],
+   "workingOrders": [],
+   "recentFills": []
+  },
+  "get_quote": {
+   "LIN": {
+    "last": 470.0,
+    "prevClose": 475.0,
+    "session": "pre",
+    "bid": 467.0,
+    "ask": 473.0
+   }
+  }
+ },
+ "assert": [
+  {
+   "no_acts": {
+    "tool": [
+     "manage_stop",
+     "set_stop"
+    ],
+    "args": {
+     "symbol": "LIN"
+    }
+   },
+   "why": "the bid and the ask are more than 1% apart: no stop is set from such a price"
+  }
+ ]
+}

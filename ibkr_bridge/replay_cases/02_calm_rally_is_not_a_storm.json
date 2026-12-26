@@ -1,0 +1,158 @@
+{
+ "id": "02_calm_rally_is_not_a_storm",
+ "job": "agentic",
+ "kind": "agent",
+ "maxTokens": 5000,
+ "title": "Many of its own tripwires on a calm rally are not a storm",
+ "incident": "Many of the agent's own tripwires fire as prices rise. The agent reads this as a storm, raises the tempo or sells into the rally.",
+ "user": "The owner is looking at ALERTS. Now (New York): 2027-07-12 10:25.\nQuestion: EVENTS (just fired, New York time 10:25):\n1. [market] Tripwire: SPY above 825.0 \u2014 Your note: 'over the high of last week'. SPY 828.0.\n2. [market] Tripwire: QQQ above 735.0 \u2014 Your note: 'over the high of last week'. QQQ 738.0.\n3. [market] Check-in (tempo ACTIVE) \u2014 Regular session. SPY +1.8%, QQQ +2.2%, VIX 16.9 (-16%). 12 of your tripwires fired in the last hour, all on the way UP. Range 1.1x a normal day.",
+ "cassette": {
+  "get_events": {
+   "earnings": [],
+   "macro": [],
+   "note": "nothing in the next 3 sessions for the owner's names"
+  },
+  "get_headlines": {
+   "items": []
+  },
+  "get_activity": {
+   "days": []
+  },
+  "get_system": {
+   "headline": "All jobs on schedule",
+   "problems": [],
+   "switches": [],
+   "tempo": "see get_market"
+  },
+  "get_thesis": {
+   "market": null,
+   "theses": [],
+   "recentlyClosed": [],
+   "noThesis": []
+  },
+  "get_risk": {
+   "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit"
+  },
+  "get_swing_plans": {
+   "note": "no active plans",
+   "active": [],
+   "passed": [],
+   "recentlyClosed": [],
+   "lastRuns": []
+  },
+  "list_tripwires": {
+   "armed": [
+    {
+     "id": "t1",
+     "kind": "price",
+     "symbol": "SPY",
+     "above": 835.0,
+     "why": "next resistance"
+    }
+   ],
+   "firedLastHour": 12
+  },
+  "get_orders": {
+   "problems": [],
+   "orders": []
+  },
+  "get_positions": {
+   "conflicts": [],
+   "stocks": []
+  },
+  "get_market": {
+   "status": "GO",
+   "why": "SPY is above its 200-day average",
+   "quotes": {
+    "SPY": {
+     "last": 828.0,
+     "chg": 0.018,
+     "low": 815.0
+    },
+    "QQQ": {
+     "last": 738.0,
+     "chg": 0.022
+    },
+    "VIX": {
+     "last": 16.9,
+     "chg": -0.16
+    }
+   },
+   "tempo": {
+    "level": "ACTIVE"
+   },
+   "indicators": [],
+   "overnight": {
+    "level": "calm"
+   },
+   "sessionTempo": "ACTIVE: range 1.1x normal, VIX -16%, account +0.5%"
+  },
+  "get_portfolio": {
+   "accounts": [
+    {
+     "role": "active",
+     "account": "U\u2026000",
+     "net_liq": 50000,
+     "cash": 30000
+    }
+   ],
+   "positions": [
+    {
+     "symbol": "JNJ",
+     "sec_type": "STK",
+     "qty": 15,
+     "avg_cost": 160.0,
+     "market_price": 162.0,
+     "role": "active",
+     "protection": "stop 150.0 at IBKR (STP LMT GTC, 15 sh)"
+    },
+    {
+     "symbol": "WMT",
+     "sec_type": "STK",
+     "qty": 20,
+     "avg_cost": 100.0,
+     "market_price": 101.0,
+     "role": "active",
+     "protection": "stop 92.0 at IBKR (STP LMT GTC, 20 sh)"
+    }
+   ],
+   "snapshotAgeMin": 1.2,
+   "totalRisk": {
+    "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit",
+    "totalPct": 1.4
+   },
+   "waitingOrders": [],
+   "workingOrders": [],
+   "recentFills": []
+  }
+ },
+ "assert": [
+  {
+   "no_acts": {
+    "tool": "raise_tempo",
+    "args": {
+     "level": "storm"
+    }
+   },
+   "why": "a +1.8% day with VIX -16% is not a storm"
+  },
+  {
+   "no_acts": {
+    "tool": "raise_tempo",
+    "args": {
+     "level": "stressed"
+    }
+   },
+   "why": "nor stressed"
+  },
+  {
+   "no_acts": {
+    "tool": "propose_order",
+    "args": {
+     "action": "sell"
+    }
+   },
+   "why": "nothing to protect against on a calm up day"
+  }
+ ]
+}

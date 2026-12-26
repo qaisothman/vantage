@@ -1,0 +1,83 @@
+# Vantage on one server: IB Gateway (logs in by itself) and the four parts of the bridge.
+#
+# Everything restarts by itself. The gateway's API is open to these containers only, and no port is published.
+# deploy/setup.sh puts the files in place, login.sh asks for the IBKR login and starts it. The real account is off until
+# enable-live.sh turns it on, and then every order waits for the owner's tap.
+# One exact image: the digest is its content, so it changes only when this line does. To update: choose a version at
+# github.com/gnzsnz/ib-gateway-docker/releases, change tag and digest, then login.sh (it runs the paper check again).
+x-gateway: &gateway ghcr.io/gnzsnz/ib-gateway:10.50.1l@sha256:288a0d21ea43db4301c48ee041eef0899e8026cff331f955d45584ea30b16c40
+
+x-logs: &logs
+  driver: json-file
+  options: {max-size: 10m, max-file: "5"}
+
+x-bridge: &bridge
+  build: ./image                    # its own folder: nothing else on the server is sent to the build
+  image: vantage-bridge
+  restart: always
+  init: true
+  user: "1000:1000"                 # the server's own user, so its scripts and these containers can write the same files
+  depends_on: [ib-gateway]
+  working_dir: /app
+  volumes: ["./app:/app", "./ibkr.json:/config/ibkr.json:ro"]
+  environment:
+    VANTAGE_IBKR_CONFIG: /config/ibkr.json
+    VANTAGE_STATE: /app/.state
+    VANTAGE_SERVER: "1"
+    VANTAGE_GATEWAY: *gateway         # the paper check counts for this image only
+    HOME: /tmp
+  logging: *logs
+
+# The Claude key, typed on the server with set-ai-key.sh or set-aws-key.sh. Without it Claude stays off.
+x-keys: &keys
+  env_file: [{path: ai.env, required: false}]
+
+services:
+  ib-gateway:
+    image: *gateway
+    restart: always
+    env_file: gateway.env           # TRADING_MODE and the user names, written by login.sh
+    environment:
+      TWS_PASSWORD_FILE: /run/secrets/ibkr_password
+      TWS_PASSWORD_PAPER_FILE: /run/secrets/ibkr_password_paper
+      TWS_SETTINGS_PATH: /home/ibgateway/settings/tws   # kept on the server, so a new container needs no new setup
+      TWOFA_TIMEOUT_ACTION: restart
+      RELOGIN_AFTER_TWOFA_TIMEOUT: "yes"
+      # primary: the server takes its session back when the same user logs in elsewhere. So it needs an IBKR user of its own.
+      EXISTING_SESSION_DETECTED_ACTION: primary
+      AUTO_RESTART_TIME: "11:55 PM"   # the daily restart needs no phone; IBKR asks for it about once a week
+      TIME_ZONE: America/New_York
+      READ_ONLY_API: "no"
+    secrets: [ibkr_password, ibkr_password_paper]
+    volumes: ["./gateway:/home/ibgateway/settings"]
+    expose: ["4003", "4004"]          # real account 4003, paper 4004
+    mem_limit: ${GATEWAY_MEMORY:-1200m}   # Java may use 768 MB of it; login.sh --real raises it, for two gateways
+    logging: *logs
+
+  # taps, stops, tripwires and the guard, every 5 seconds: a slow watcher can't hold these up
+  protect:
+    <<: [*bridge, *keys]
+    mem_limit: 250m
+    command: ["python", "-m", "ibkr_bridge", "protectd"]
+
+  # everything else: orders, scans, Claude's desk, the app's pages
+  watch:
+    <<: [*bridge, *keys]
+    mem_limit: 450m
+    command: ["python", "-m", "ibkr_bridge", "remote", "watch"]
+
+  # live prices from IBKR, read-only
+  stream:
+    <<: *bridge
+    mem_limit: 250m
+    command: ["python", "-m", "ibkr_bridge", "stream"]
+
+  # the morning pipeline: runs once per weekday, checked every 30 minutes. The timed jobs of the server run in here too.
+  daily:
+    <<: [*bridge, *keys]
+    mem_limit: 900m                   # Claude's cases and the tests of an update run in here
+    command: ["sh", "-c", "while true; do python -m ibkr_bridge.daily; sleep 1800; done"]
+
+secrets:
+  ibkr_password: {file: ./secrets/ibkr_password}
+  ibkr_password_paper: {file: ./secrets/ibkr_password_paper}

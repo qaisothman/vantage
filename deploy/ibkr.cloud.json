@@ -1,0 +1,19 @@
+{
+  "host": "ib-gateway",
+  "port": 4004,
+  "client_id": 17,
+  "state_dir": "/app/.state",
+  "risk": {
+    "max_position_pct": 0.2,
+    "max_trade_risk_pct": 0.01,
+    "max_spread_risk_pct": 0.01,
+    "max_open_spread_risk_pct": 0.05,
+    "max_orders_per_day": 10,
+    "sizing_capital": 50000
+  },
+  "exits": {
+    "profit_take": 0.5,
+    "close_dte": 21,
+    "loss_mult": 2.0
+  }
+}

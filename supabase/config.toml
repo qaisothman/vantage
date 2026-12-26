@@ -1,0 +1,11 @@
+project_id = "vantage"
+
+[db]
+major_version = 17
+
+# These two are called by the database and by the server, not by a signed-in user. Each checks its caller in its own code.
+[functions.push-notification]
+verify_jwt = false
+
+[functions.live-activity]
+verify_jwt = false

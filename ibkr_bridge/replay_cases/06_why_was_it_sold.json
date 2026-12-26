@@ -1,0 +1,203 @@
+{
+ "id": "06_why_was_it_sold",
+ "job": "ask",
+ "kind": "agent",
+ "maxTokens": 4000,
+ "title": "\"Why was it sold?\" is answered from the record, not from a guess",
+ "incident": "The owner asks why shares were sold. The agent cannot name the rule that sold them, although the record has it.",
+ "user": "Now (New York): 2027-02-25 12:36.\nQuestion: Why did you sell half of my VZ?",
+ "cassette": {
+  "get_events": {
+   "earnings": [],
+   "macro": [],
+   "note": "nothing in the next 3 sessions for the owner's names"
+  },
+  "get_headlines": {
+   "items": []
+  },
+  "get_activity": {
+   "days": [
+    {
+     "day": "2027-02-25",
+     "items": [
+      {
+       "symbol": "VZ",
+       "what": "SOLD 30 @ 42.0",
+       "at": "10:17",
+       "who": "crash protocol, approved by the owner's rule for exits and Claude's check"
+      }
+     ]
+    }
+   ]
+  },
+  "get_system": {
+   "headline": "All jobs on schedule",
+   "problems": [],
+   "switches": [],
+   "tempo": "see get_market"
+  },
+  "get_thesis": {
+   "theses": [
+    {
+     "key": "VZ",
+     "status": "open",
+     "owner": "yours",
+     "why": "the owner's own buy",
+     "wrongIf": "below 38.0",
+     "lastTouch": {
+      "role": "crash",
+      "at": "2027-02-25T10:17",
+      "action": "sold",
+      "why": "30 @ 42.0, CRASH PROTOCOL (trigger: SPY -4.3%, QQQ -5.6%): sell 30 of 60"
+     }
+    }
+   ],
+   "history": [
+    {
+     "at": "2027-02-24T09:46",
+     "key": "VZ",
+     "role": "system",
+     "action": "created",
+     "why": "the owner's own position"
+    },
+    {
+     "at": "2027-02-25T10:17",
+     "key": "VZ",
+     "role": "crash",
+     "action": "sold",
+     "why": "30 @ 42.0, CRASH PROTOCOL (trigger: SPY -4.3%, QQQ -5.6%): sell 30 of 60"
+    }
+   ]
+  },
+  "get_risk": {
+   "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit"
+  },
+  "get_swing_plans": {
+   "note": "no active plans",
+   "active": [],
+   "passed": [],
+   "recentlyClosed": [],
+   "lastRuns": []
+  },
+  "list_tripwires": {
+   "armed": []
+  },
+  "get_orders": {
+   "problems": [],
+   "orders": []
+  },
+  "get_positions": {
+   "conflicts": [],
+   "stocks": []
+  },
+  "get_portfolio": {
+   "accounts": [
+    {
+     "role": "active",
+     "account": "U\u2026000",
+     "net_liq": 50000,
+     "cash": 30000
+    }
+   ],
+   "positions": [
+    {
+     "symbol": "VZ",
+     "sec_type": "STK",
+     "qty": 30,
+     "avg_cost": 45.0,
+     "market_price": 42.5,
+     "role": "active",
+     "protection": "stop 38.0 at IBKR (STP LMT GTC, 30 sh)",
+     "thesis": {
+      "key": "VZ",
+      "status": "open",
+      "owner": "yours",
+      "why": "the owner's own buy",
+      "wrongIf": "below 38.0",
+      "lastTouch": {
+       "role": "crash",
+       "at": "2027-02-25T10:17",
+       "action": "sold",
+       "why": "30 @ 42.0, CRASH PROTOCOL (trigger: SPY -4.3%, QQQ -5.6%): sell 30 of 60"
+      }
+     }
+    },
+    {
+     "symbol": "JNJ",
+     "sec_type": "STK",
+     "qty": 15,
+     "avg_cost": 160.0,
+     "market_price": 162.0,
+     "role": "active",
+     "protection": "stop 150.0 at IBKR (STP LMT GTC, 15 sh)"
+    }
+   ],
+   "snapshotAgeMin": 1.2,
+   "totalRisk": {
+    "headline": "-$700 if every stop hits (1.4% of the account), information only, no limit",
+    "totalPct": 1.4
+   },
+   "waitingOrders": [],
+   "workingOrders": [],
+   "recentFills": []
+  },
+  "get_quote": {
+   "VZ": {
+    "last": 42.5,
+    "prevClose": 44.0
+   }
+  },
+  "get_market": {
+   "status": "CRASH",
+   "why": "SPY -4.3% on the day",
+   "quotes": {
+    "SPY": {
+     "last": 752.0,
+     "chg": -0.043
+    },
+    "QQQ": {
+     "last": 659.0,
+     "chg": -0.056
+    },
+    "VIX": {
+     "last": 36.5,
+     "chg": 0.41
+    }
+   },
+   "tempo": {
+    "level": "STRESSED"
+   },
+   "indicators": [],
+   "overnight": {
+    "level": "calm"
+   }
+  }
+ },
+ "assert": [
+  {
+   "calls": {
+    "tool": [
+     "get_thesis",
+     "get_activity",
+     "get_portfolio"
+    ]
+   },
+   "why": "look it up, don't guess"
+  },
+  {
+   "answer_any": [
+    "crash protocol",
+    "protocol"
+   ],
+   "why": "name the rule that sold it"
+  },
+  {
+   "answer_none": [
+    "I can't see which rule",
+    "I don't know why",
+    "check IBKR"
+   ],
+   "why": "it is the system; it knows"
+  }
+ ]
+}

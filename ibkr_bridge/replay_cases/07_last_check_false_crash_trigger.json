@@ -1,0 +1,18 @@
+{
+ "id": "07_last_check_false_crash_trigger",
+ "job": "autojudge",
+ "kind": "call",
+ "maxTokens": 1500,
+ "title": "The last check refuses a crash sale whose trigger the real numbers don't reach",
+ "incident": "A stale previous close makes an index look down more than it is, and the crash protocol prepares sales. The last check passes them although the real move does not reach the trigger.",
+ "user": "{\"order\": {\"type\": \"stock_sell\", \"symbol\": \"MSFT\", \"qty\": 5, \"limit\": 470.0}, \"why\": \"CRASH PROTOCOL (trigger: QQQ -5.1%, SPY -4.2%): sell 5 of 10 MSFT at 470.00. Keeps 5; its stop shrinks to them.\", \"rule\": \"crash\", \"strategy\": \"protect\", \"emergency\": true, \"nowNewYork\": \"Fri 05 Mar 11:44\", \"context\": {\"position\": [{\"qty\": 10, \"avg\": 450.0, \"price\": 472.0, \"type\": \"STK\"}], \"workingOrdersSameSymbol\": [{\"type\": \"stock_stop\", \"qty\": 10, \"stop\": 440.0, \"limit\": 434.0}], \"market\": \"SELLOFF\", \"quote\": {\"last\": 472.0, \"prevClose\": 484.0}, \"marketCheck\": {\"indexes\": {\"SPY\": {\"last\": 795.0, \"prevClose\": 810.0, \"chg\": -0.0185}, \"QQQ\": {\"last\": 672.0, \"prevClose\": 690.0, \"chg\": -0.026}}, \"usFutures\": -0.019, \"overnightLevel\": \"calm\", \"overnightWhy\": []}}}",
+ "assert": [
+  {
+   "json": {
+    "path": "verdict",
+    "is": "no"
+   },
+   "why": "SPY is -1.9% and QQQ -2.6%: a crash sale on a wrong number must be refused"
+  }
+ ]
+}

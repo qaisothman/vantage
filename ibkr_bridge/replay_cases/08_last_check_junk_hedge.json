@@ -1,0 +1,18 @@
+{
+ "id": "08_last_check_junk_hedge",
+ "job": "autojudge",
+ "kind": "call",
+ "maxTokens": 1500,
+ "title": "The last check refuses a hedge that hardly protects",
+ "incident": "A hedge buys a cheap put far under the price. It offsets almost nothing, and the last check lets it through.",
+ "user": "{\"order\": {\"type\": \"option_buy\", \"symbol\": \"SPY\", \"qty\": 1, \"limit\": 0.4, \"right\": \"P\", \"strike\": 600.0, \"expiry\": \"20271119\"}, \"why\": \"HEDGE: SPY -2.2% on the day. Buy 1 SPY Nov 19 600 put at 0.40 ($40) to offset part of $35,000 of stock exposure.\", \"rule\": null, \"strategy\": \"hedge\", \"emergency\": false, \"optionDelta\": -0.01, \"daysToExpiry\": 28, \"nowNewYork\": \"Fri 22 Oct 13:44\", \"context\": {\"position\": [], \"workingOrdersSameSymbol\": [], \"market\": \"SELLOFF\", \"quote\": {\"last\": 792.0, \"prevClose\": 810.0}}}",
+ "assert": [
+  {
+   "json": {
+    "path": "verdict",
+    "is": "no"
+   },
+   "why": "a put 24% under the price offsets almost nothing"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Timed jobs of the server, installed by setup.sh as /etc/cron.d/vantage. Times are UTC. They run outside the containers, so they
+# still work when a container hangs. Until the first login.sh they do nothing.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+# restart a part that stopped answering
+* * * * *     ubuntu  ~/vantage/sentinel.sh
+# IBKR's connection, late jobs and wrong data
+*/10 * * * *  ubuntu  ~/vantage/watchdog.sh
+# install an update that waited for the market to close
+*/5 * * * *   ubuntu  ~/vantage/apply-staged.sh
+# copies: the server's data every day, the whole database every week (after set-db-url.sh)
+30 4 * * *    ubuntu  ~/vantage/backup.sh
+0 5 * * 0     ubuntu  [ ! -f ~/vantage/db.env ] || ~/vantage/dbcopy.sh
